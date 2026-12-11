@@ -313,9 +313,9 @@ $("#board").addEventListener("click", (e) => {
 });
 
 const detector = createPlaceDetector();
-// 착수 민감도: 기본 5 (1 둔감 ~ 10 민감)
+// 착수 민감도: 기본 3 (1 둔감 ~ 10 민감)
 // 화면에 민감도 막대(#sensitivity)가 있으면 그 값을 쓰고, 없으면 기본값 사용
-const DEFAULT_SENSITIVITY = 5;
+const DEFAULT_SENSITIVITY = 3;
 const sens = $("#sensitivity");
 if (sens) {
   const applySens = () => {
@@ -581,7 +581,7 @@ function loop(video, connections) {
             const at = toBoardPoint(s.place.x, s.place.y);
             placeStone(at.x, at.y, "손동작");
           } else if (!/기억 위치/.test($("#status").textContent) || !s.grip) {
-            $("#status").textContent = s.aimed ? "조준 완료 · 멈췄다가 톡 내리세요" : s.grip ? "기억을 집었습니다" : "검지와 중지를 붙여 돌을 집어 보세요";
+            $("#status").textContent = s.aimed ? "조준 완료 · 멈췄다가 톡 내리세요" : s.grip ? "기억을 집었습니다" : "✌🏻 브이 손 모양을 만든 후, 검지와 중지를 붙여 돌을 집어 보세요";
           }
         }
 

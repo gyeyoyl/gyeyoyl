@@ -1463,8 +1463,8 @@ body {
 /* 위: 포트폴리오 제목 + 카테고리 (한 문단처럼 이어서) */
 .mx-intro {
   font-family: "Inter", "Gothic A1", sans-serif;
-  font-size: clamp(18px, 2.6vw, 38px);      /* 제목 글자 크기 */
-  font-weight: 400;
+  font-size: clamp(13px, 2.5vw, 20px);      /* 제목 글자 크기 */
+  font-weight: 300;
   line-height: 1.2;
   letter-spacing: -0.02em;
   text-indent: 15%;                          /* 첫 줄 들여쓰기 */
@@ -2496,4 +2496,72 @@ body *:not(svg):not(svg *) {
 /* guestbook 네모 칸: 커서 오른쪽 위에 살짝 겹치게 */
 .mx-cursor-tag {
   transform: translate(8px, calc(-100% - 9px));
+}
+
+/* =====================================================
+   2026-12-10 수정: 홈 카테고리 (text / magazines / column / shoot)
+   - 방명록 원의 세로 중앙선에 맞춰 세로로 배열
+   - 가로 위치는 큰 이름 yeomchaewon의 마지막 n 오른쪽 끝선에 맞춤 (오른쪽 정렬)
+   ===================================================== */
+.mx-hero > .mx-cats {
+  position: absolute;
+  right: 0;                                  /* n 끝선 = 큰 이름의 오른쪽 끝 */
+  top: 45%;                                  /* 방명록 원 중심과 같은 높이 */
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1em;
+  z-index: 2;
+  pointer-events: none;                      /* 글자(버튼)만 눌리고, 나머지는 원으로 통과 */
+  text-align: right;
+  font-family: "Inter", "Gothic A1", sans-serif;
+  font-size: clamp(16px, 2vw, 28px);         /* 제목과 같은 크기 */
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+
+@media (max-width: 760px) {
+  .mx-hero > .mx-cats {
+    font-size: 15px;
+  }
+}
+
+/* 처음 등장할 때 제목·원과 같은 방식으로 나타남 */
+.mx-hero.is-intro .mx-cats {
+  animation: mx-appear 900ms cubic-bezier(.71, -.02, .31, .98) 800ms both !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mx-hero.is-intro .mx-cats {
+    animation: none !important;
+    opacity: 1;
+  }
+}
+
+/* =====================================================
+   2026-12-11 수정: 홈 제목 글씨 크기·굵기
+   크기: 화면 너비의 1.8% → 1.5% (조금 작게)
+   굵기: 500 → 400 (Regular)
+   ===================================================== */
+.mx-intro {
+  font-size: clamp(13px, 1.5vw, 22px);       /* 제목 글자 크기 (최소 13px ~ 최대 22px) */
+  font-weight: 400;                          /* 제목 글자 굵기 (300 얇게 / 400 보통 / 500 중간 / 700 굵게) */
+  .mx-intro
+
+
+@media (max-width: 760px)
+  .mx-intro {
+    font-size: 12px;                         /* 모바일 제목 글자 크기 */
+  }
+
+
+/* =====================================================
+   2026-12-11 수정: 홈 제목 행간 (1.45 → 1.85)
+   ===================================================== */
+.mx-hero .mx-intro,
+.mx-hero .mx-title {
+  line-height: 2 !important;              /* 제목 줄 사이 간격 (숫자가 클수록 넓어짐) */
 }
